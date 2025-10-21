@@ -1,4 +1,5 @@
 package org.example;
+import org.example.models.Course;
 import org.springframework.stereotype.Component;
 
 import java.util.List;

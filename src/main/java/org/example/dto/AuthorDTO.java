@@ -1,17 +1,18 @@
-package org.example;
+package org.example.dto;
 
-public class Author {
+import lombok.Builder;
+import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.time.LocalDate;
+
+
+public class AuthorDTO {
     private int id;
     private String name;
     private String email;
-    private String birthdate;
-
-    public Author(int id, String name, String email, String birthdate) {
-        this.id = id;
-        this.name = name;
-        this.email = email;
-        this.birthdate = birthdate;
-    }
+    private LocalDate birthdate;
 
     public int getId() {
         return id;
@@ -37,11 +38,11 @@ public class Author {
         this.email = email;
     }
 
-    public String getBirthdate() {
+    public LocalDate getBirthdate() {
         return birthdate;
     }
 
-    public void setBirthdate(String birthdate) {
+    public void setBirthdate(LocalDate birthdate) {
         this.birthdate = birthdate;
     }
 }
