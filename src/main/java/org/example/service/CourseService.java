@@ -1,6 +1,7 @@
 package org.example.service;
 
 import org.example.dto.CourseDTO;
+import org.example.exceptions.ResourceNotFoundException;
 import org.example.mapper.CourseMapper;
 import org.example.models.Author;
 import org.example.models.Course;
@@ -26,26 +27,32 @@ public class CourseService {
     private CourseMapper courseMapper;
 
     public void addCourse(CourseDTO dto) {
-        Course course = courseMapper.toEntity(dto);
         Author author = authorRepo.findById(dto.getAuthorId())
-                .orElseThrow(() -> new RuntimeException("Author not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Author not found with id: " + dto.getAuthorId()));
+        Course course = courseMapper.toEntity(dto);
         course.setAuthor(author);
         courseRepo.save(course);
     }
 
     public void updateCourse(CourseDTO dto) {
         Course existing = courseRepo.findById(dto.getId())
-                .orElseThrow(() -> new RuntimeException("Course not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + dto.getId()));
+
         existing.setName(dto.getName());
         existing.setDescription(dto.getDescription());
         existing.setCredit(dto.getCredit());
+
         Author author = authorRepo.findById(dto.getAuthorId())
-                .orElseThrow(() -> new RuntimeException("Author not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Author not found with id: " + dto.getAuthorId()));
+
         existing.setAuthor(author);
         courseRepo.save(existing);
     }
 
     public void deleteCourse(int id) {
+        if (!courseRepo.existsById(id)) {
+            throw new ResourceNotFoundException("Course not found with id: " + id);
+        }
         courseRepo.deleteById(id);
     }
 
@@ -58,7 +65,7 @@ public class CourseService {
     public CourseDTO getCourseById(int id) {
         return courseRepo.findById(id)
                 .map(courseMapper::toDTO)
-                .orElseThrow(() -> new RuntimeException("Not found"));
+                .orElseThrow(() -> new ResourceNotFoundException("Course not found with id: " + id));
     }
 
     public Page<CourseDTO> getAllCourses(int page, int size) {
