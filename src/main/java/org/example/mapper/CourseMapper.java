@@ -6,9 +6,15 @@ import org.mapstruct.*;
 
 @Mapper(componentModel = "spring")
 public interface CourseMapper {
-    @Mapping(source = "id", target = "authorId")
+    @Mappings({
+            @Mapping(source = "author.id", target = "authorId") // If this is a special case
+    })
     CourseDTO toDTO(Course course);
 
-    @Mapping(source = "authorId", target = "id")
+    @Mappings({
+            @Mapping(source = "authorId", target = "author.id") // Reverse mapping
+    })
     Course toEntity(CourseDTO dto);
+
+
 }

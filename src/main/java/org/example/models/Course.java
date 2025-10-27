@@ -29,8 +29,4 @@ public class Course {
 
     @OneToMany(mappedBy = "course", cascade = CascadeType.ALL)
     private List<Assessment> assessments;
-
-    public Course(String course1FirstCourse) {
-        this.name = course1FirstCourse;
-    }
 }
