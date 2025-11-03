@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema
+        xmlns:xs="http://www.w3.org/2001/XMLSchema"
+        targetNamespace="http://example.org/courses"
+        xmlns="http://example.org/courses"
+        elementFormDefault="qualified">
+
+    <!-- Course type -->
+    <xs:complexType name="Course">
+        <xs:sequence>
+            <xs:element name="id" type="xs:int"/>
+            <xs:element name="name" type="xs:string"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="credit" type="xs:int"/>
+            <xs:element name="author" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Request for getCourses -->
+    <xs:element name="getCoursesRequest" type="xs:anyType"/>
+
+    <!-- Response for getCourses -->
+    <xs:element name="getCoursesResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="course" type="Course" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>

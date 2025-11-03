@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions
+        xmlns="http://schemas.xmlsoap.org/wsdl/"
+        xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+        xmlns:tns="http://example.org/courses"
+        xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+        targetNamespace="http://example.org/courses"
+        name="CourseService">
+
+    <types>
+        <xsd:import namespace="http://example.org/courses" schemaLocation="course.xsd"/>
+    </types>
+
+    <message name="getCoursesRequest">
+        <part name="parameters" element="tns:getCoursesRequest"/>
+    </message>
+
+    <message name="getCoursesResponse">
+        <part name="parameters" element="tns:getCoursesResponse"/>
+    </message>
+
+    <portType name="CoursePortType">
+        <operation name="getCourses">
+            <input message="tns:getCoursesRequest"/>
+            <output message="tns:getCoursesResponse"/>
+        </operation>
+    </portType>
+
+    <binding name="CourseSoapBinding" type="tns:CoursePortType">
+        <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+        <operation name="getCourses">
+            <soap:operation soapAction="http://example.org/courses/getCourses"/>
+            <input>
+                <soap:body use="literal"/>
+            </input>
+            <output>
+                <soap:body use="literal"/>
+            </output>
+        </operation>
+    </binding>
+
+    <service name="CourseService">
+        <port name="CoursePort" binding="tns:CourseSoapBinding">
+            <soap:address location="http://localhost:8080/ws/courses"/>
+        </port>
+    </service>
+
+</definitions>
